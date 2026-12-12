@@ -1,10 +1,16 @@
 using Microsoft.EntityFrameworkCore;
 using QuickRecipesApp.Database;
+using QuickRecipesApp.Services.Abstractions;
+using QuickRecipesApp.Services.Implementations;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<QuickRecipesAppDatabaseContext>(e => e.UseNpgsql(builder.Configuration.GetConnectionString("WebAppDatabase")));
+builder.Services.AddScoped<IReteteServices,ReteteServices>();
+builder.Services.AddScoped<IUtilizatorServices,UtilizatorServices>();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
