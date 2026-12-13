@@ -11,6 +11,9 @@ builder.Services.AddDbContext<QuickRecipesAppDatabaseContext>(e => e.UseNpgsql(b
 builder.Services.AddScoped<IReteteServices,ReteteServices>();
 builder.Services.AddScoped<IUtilizatorServices,UtilizatorServices>();
 
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -21,6 +24,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+
+app.UseSession();
 
 app.UseAuthorization();
 
