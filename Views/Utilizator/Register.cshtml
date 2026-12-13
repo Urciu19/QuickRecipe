@@ -1,0 +1,39 @@
+@model RegisterRecord
+
+@using (Html.BeginForm("Register", "Utilizator", FormMethod.Post))
+{
+    <div class="modal-content">
+        @Html.AntiForgeryToken()
+
+        <h4>Register</h4>
+
+        @if(ViewBag.Error!=null)
+        {
+            <p class="text-danger">@ViewBag.Error</p>
+        }
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Nume)
+            @Html.TextBoxFor(m => m.Nume, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Nume, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Parola)
+            @Html.TextBoxFor(m => m.Parola, new { @class = "form-control", type = "password" })
+            @Html.ValidationMessageFor(m => m.Parola, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.ConfirmareParola)
+            @Html.TextBoxFor(m => m.ConfirmareParola, new { @class = "form-control", type = "password" })
+            @Html.ValidationMessageFor(m => m.ConfirmareParola, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="waves-effect waves-green btn">Register</button>
+        <a class="waves-effect waves-light btn" asp-controller="Utilizator" asp-action="Login">Login</a>
+
+    </div>
+}

@@ -25,7 +25,19 @@ public class UtilizatorController(IUtilizatorServices utilizatorServices) : Cont
 
         if (esteInregistrat)
         {
-            return RedirectToAction(nameof(Login));
+            var user = utilizatorServices.VerifyLogin(new LoginRecord
+            {
+                Nume = model.Nume,
+                Parola = model.Parola
+            });
+
+            if (user != null)
+            {
+                HttpContext.Session.SetString("UserId", user.Id.ToString());
+                HttpContext.Session.SetString("UserName", user.Nume);
+            }
+
+            return RedirectToAction("Index", "Retete");
         }
 
         ViewBag.Error = "Numele exista deja sau parolele nu coincid.";
