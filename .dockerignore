@@ -1,0 +1,6 @@
+bin/
+obj/
+BD/
+.git/
+.vs/
+.vscode/

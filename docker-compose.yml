@@ -1,11 +1,20 @@
-services: 
+services:
   webapp-db:
-    image: postgres:18.7 
-    environment: 
+    image: postgres:18.7
+    environment:
       POSTGRES_USER: "admin"
       POSTGRES_PASSWORD: "admin"
       POSTGRES_DB: "QuickRecipes"
-    ports: 
+    ports:
       - "15432:5432"
-    volumes: 
-    - ./BD:/var/lib/postgresql
+    volumes:
+      - ./BD:/var/lib/postgresql
+  webapp-service:
+    image: mobylab/quickrecipes:0.0.1
+    environment:
+      ConnectionStrings__WebAppDatabase: "Host=webapp-db;Port=5432;Database=QuickRecipes;Username=admin;Password=admin"
+    ports:
+      - "8080:8080" 
+    depends_on:
+      - webapp-db
+    restart: on-failure

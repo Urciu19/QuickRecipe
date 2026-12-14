@@ -25,7 +25,7 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(m => m.ConfirmareParola)
+            @Html.LabelFor(m => m.ConfirmareParola,"Confirmare Parola")
             @Html.TextBoxFor(m => m.ConfirmareParola, new { @class = "form-control", type = "password" })
             @Html.ValidationMessageFor(m => m.ConfirmareParola, "", new { @class = "text-danger" })
         </div>
@@ -33,7 +33,6 @@
 
     <div class="modal-footer">
         <button type="submit" class="waves-effect waves-green btn">Register</button>
-        <a class="waves-effect waves-light btn" asp-controller="Utilizator" asp-action="Login">Login</a>
-
+        <a class="btn btn-secondary" asp-controller="Utilizator" asp-action="Login">Login</a>
     </div>
 }
