@@ -1,0 +1,20 @@
+@model List<RetetaRecord>
+
+<h4>Toate retetele din categoria @ViewBag.Categorie</h4>
+
+@if (Model.Count == 0)
+{
+    <p>Inca nu sunt retete adaugate</p>
+}
+else
+{
+    foreach (var retete in Model)
+    {
+        <div class="card p-3 mb-2">
+        <a class="btn btn-primary" asp-controller="Retete" asp-action="Detalii" asp-route-id="@retete.Id">@retete.NumeReteta</a>
+        </div>  
+    }
+}
+<div class="modal-footer">
+    <a class="btn btn-secondary" asp-controller="Retete" asp-action="Categorii">Inapoi la toate categoriile</a>
+</div>

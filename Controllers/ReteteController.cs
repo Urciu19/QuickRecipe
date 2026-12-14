@@ -145,4 +145,27 @@ public class ReteteController(IReteteServices reteteServices) : Controller
         return View(retetaExistenta);
     }
 
+     [HttpGet]
+    public IActionResult Categorii()
+    {
+        var utilizatorId = GetCurrentUserId();
+        if (utilizatorId == null)
+        {
+            return RedirectToAction("Login", "Utilizator");
+        }
+        return View();
+    }
+
+    [HttpGet]
+    public IActionResult RetetePeCategorii(string? categorie)
+    {
+        var utilizatorId = GetCurrentUserId();
+        if (utilizatorId == null)
+        {
+            return RedirectToAction("Login", "Utilizator");
+        }
+        var retete=reteteServices.GetRetete().Where(r => r.Categorie == categorie).ToList();
+        ViewBag.Categorie=categorie;
+        return View(retete);
+    }
 }
