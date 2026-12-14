@@ -1,0 +1,32 @@
+@model RetetaAddRecord
+
+@using (Html.BeginForm("AddRetete", "Retete", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.NumeReteta,"Nume Reteta")
+            @Html.TextBoxFor(m => m.NumeReteta, new { @class = "form-control", type="text"})
+            @Html.ValidationMessageFor(m => m.NumeReteta, "", new { @class = "text-danger" })
+        </div>  
+        <div class="form-group">
+            @Html.LabelFor(m => m.IngredienteReteta,"Ingrediente Reteta")
+            @Html.TextBoxFor(m => m.IngredienteReteta, new { @class = "form-control", type="text"})
+            @Html.ValidationMessageFor(m => m.IngredienteReteta, "", new { @class = "text-danger" })
+        </div>   
+        <div class="form-group">
+            @Html.LabelFor(m => m.DescriereReteta,"Descriere Reteta")
+            @Html.TextBoxFor(m => m.DescriereReteta, new { @class = "form-control", type="text"})
+            @Html.ValidationMessageFor(m => m.DescriereReteta, "", new { @class = "text-danger" })
+        </div>    
+        <div class="form-group">
+            @Html.LabelFor(m => m.Categorie)
+            @Html.DropDownListFor(m => m.Categorie, new SelectList(CategoriiRetete.Categorii), new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Categorie, "", new { @class = "text-danger" })
+        </div>   
+        <button type="submit" class="btn btn-secondary">Adauga</button>   
+    </div>
+    <div class="modal-footer">
+    <a class="btn btn-secondary" asp-controller="Retete" asp-action="ReteteleMele">Back</a>
+    </div>
+}

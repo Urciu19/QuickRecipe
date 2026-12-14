@@ -9,7 +9,7 @@ public class ReteteController(IReteteServices reteteServices) : Controller
     private Guid? GetCurrentUserId()
     {
         var utilizatorId = HttpContext.Session.GetString("UserId");
-
+        
         if (string.IsNullOrEmpty(utilizatorId))
         {
             return null;
@@ -19,12 +19,39 @@ public class ReteteController(IReteteServices reteteServices) : Controller
     }
 
     [HttpGet]
+    public IActionResult ReteteleMele()
+    {
+        var utilizatorId = GetCurrentUserId();
+        if (utilizatorId == null)
+        {
+            return RedirectToAction("Login", "Utilizator");
+        }
+        var retete = reteteServices.GetRetete().Where(r => r.UtilizatorId == utilizatorId.Value).ToList();
+        return View(retete);
+    }
+
+    [HttpGet]
     public IActionResult Index()
     {
-        var retete = reteteServices.GetRetete();
+        
         ViewBag.UserId=GetCurrentUserId();
         ViewBag.UserName=HttpContext.Session.GetString("UserName");
-        return View(retete);
+        if (ViewBag.UserId == null)
+        {
+            return RedirectToAction("Login", "Utilizator");
+        }
+        return View();
+    }
+
+    [HttpGet]
+    public IActionResult AddRetete()
+    {
+        var utilizatorId = GetCurrentUserId();
+        if (utilizatorId == null)
+        {
+            return RedirectToAction("Login", "Utilizator");
+        }
+        return View();
     }
 
     [HttpPost]
@@ -38,11 +65,26 @@ public class ReteteController(IReteteServices reteteServices) : Controller
         }
         if (!ModelState.IsValid)
         {
-            Response.StatusCode = (int)System.Net.HttpStatusCode.BadRequest;
-            return PartialView(reteta);
+            return View(reteta);
         }
         reteteServices.AddRetete(reteta,utilizatorId.Value);
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(ReteteleMele));
+    }
+    
+    [HttpGet]
+    public IActionResult UpdateRetete(Guid id)
+    {
+        var utilizatorId = GetCurrentUserId();
+        if (utilizatorId == null)
+        {
+            return RedirectToAction("Login", "Utilizator");
+        }
+        var retetaExistenta = reteteServices.GetRetete().FirstOrDefault(r => r.Id == id);
+        if(retetaExistenta==null || retetaExistenta.UtilizatorId!=utilizatorId)
+        {
+            return RedirectToAction(nameof(ReteteleMele));
+        }
+        return View(new RetetaUpdateRecord(retetaExistenta));
     }
 
     [HttpPost]
@@ -56,17 +98,16 @@ public class ReteteController(IReteteServices reteteServices) : Controller
         }
         if (!ModelState.IsValid)
         {
-            Response.StatusCode = (int)System.Net.HttpStatusCode.BadRequest;
-            return PartialView(reteta);
+            return View(reteta);
         }
         var retetaExistenta = reteteServices.GetRetete().FirstOrDefault(r => r.Id == reteta.Id);
         if(retetaExistenta==null || retetaExistenta.UtilizatorId!=utilizatorId)
         {
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(ReteteleMele));
         }
         reteteServices.UpdateRetete(reteta);
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(ReteteleMele));
     }
     
     [HttpPost]
@@ -81,10 +122,27 @@ public class ReteteController(IReteteServices reteteServices) : Controller
         var retetaExistenta = reteteServices.GetRetete().FirstOrDefault(r => r.Id == id);
         if(retetaExistenta==null || retetaExistenta.UtilizatorId!=utilizatorId)
         {
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(ReteteleMele));
         }
         reteteServices.DeleteRetete(id);
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(ReteteleMele));
     }
+
+    [HttpGet]
+    public IActionResult Detalii(Guid id)
+    {
+        var utilizatorId = GetCurrentUserId();
+        if (utilizatorId == null)
+        {
+            return RedirectToAction("Login", "Utilizator");
+        }
+         var retetaExistenta = reteteServices.GetRetete().FirstOrDefault(r => r.Id == id);
+        if(retetaExistenta==null)
+        {
+            return RedirectToAction(nameof(ReteteleMele));
+        }
+        return View(retetaExistenta);
+    }
+
 }

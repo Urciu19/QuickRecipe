@@ -1,0 +1,28 @@
+@model List<RetetaRecord>
+
+<h4>Retetele mele</h4>
+@if (Model.Count == 0)
+{
+    <p>Inca nu ai retete adaugate</p>
+}
+else
+{
+    foreach (var retete in Model)
+    {
+        <div class="card p-3 mb-2">
+        <a class="btn btn-primary" asp-controller="Retete" asp-action="Detalii" asp-route-id="@retete.Id">@retete.NumeReteta</a>
+        <a class="btn btn-primary" asp-controller="Retete" asp-action="UpdateRetete" asp-route-id="@retete.Id">Edit</a>
+        <form asp-controller="Retete" asp-action="DeleteRetete" method="post" class="d-inline">
+            <input type="hidden" name="id" value="@retete.Id" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+        </div>  
+    }
+}
+<div>
+    <a class="btn btn-primary" asp-controller="Retete" asp-action="AddRetete">Adauaga o reteta</a>
+</div>
+
+<div class="modal-footer">
+    <a class="btn btn-secondary" asp-controller="Retete" asp-action="Index">Back</a>
+</div>
