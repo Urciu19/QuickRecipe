@@ -1,0 +1,1 @@
+docker build -t mobylab/quickrecipes:0.0.1 .
